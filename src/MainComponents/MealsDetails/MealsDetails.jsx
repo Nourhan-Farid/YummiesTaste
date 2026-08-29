@@ -1,15 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
-import React from 'react'
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
 import ScrollingUpIcon from '../ScrollingUpIcon/ScrollingUpIcon';
 import GoBackBtn from '../GoBackBtn/GoBackBtn';
+import HeartToggle from '../HeartToggle/HeartToggle';
 
 export default function MealsDetails() {
     let idMeal = window.location.pathname.split('/')[2];
-    // console.log(idMeal);
+    console.log(idMeal);
 
-    const { data: meals = [], isLoading, error } = useQuery({
+
+    const { data: meals = [], isLoading } = useQuery({
         queryKey: ['mealsDetails'],
         queryFn: async () => {
             const response = await axios.get(
@@ -42,7 +43,12 @@ export default function MealsDetails() {
 
                             </div>
                             <div className="card relative overflow-hidden max-w-4xl w-full p-4">
-                                <h1 className="text-4xl font-bold text-start mb-2 text-[#3ea575] dark:text-white">{meal?.strMeal}</h1>
+                                <div className="flex justify-between">
+                                    <h1 className="text-4xl font-bold text-start mb-2 text-[#3ea575] dark:text-white">{meal?.strMeal}</h1>
+                                    <HeartToggle productId={meal?.idMeal} />
+
+                                </div>
+
                                 <h1 className="py-3 text-xl font-bold dark:text-white text-black/75">Instructions: </h1>
                                 <p className="py-2 dark:text-white/85 text-black/60">
                                     {meal?.strInstructions}

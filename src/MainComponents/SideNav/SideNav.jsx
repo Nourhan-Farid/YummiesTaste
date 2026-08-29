@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import doughnutLogo from '../../assets/Images/doughnut.png'
 import ModeToggle from '../ModeToggle/ModeToggle';
 import { Link, NavLink } from 'react-router-dom';
+import { FaRegHeart } from 'react-icons/fa';
 
 
 
@@ -105,7 +106,13 @@ export default function SideNav() {
                         </div>
 
                     </div>
-                    <div className="navbar-end flex-col mx-auto w-full flex justify-center items-center space-y-2 mb-2">
+                    <div className="navbar-end flex-col mx-auto w-full flex justify-center items-center space-y-1 mb-2">
+                        <button className="btn btn-ghost dark:btn-ghost btn-circle hover:bg-[#d6f1eb] dark:hover:bg-[#328477] border-2 border-transparent hover:border-[#d6f1eb] dark:hover:border-[#328477]" >
+                            <Link to={"/favoritesList"}>
+                                <FaRegHeart className="indicator text-2xl text-[#09937e]  dark:text-[#d6f1eb]" />
+                                {/* <span className="badge text-xs p-1 bg-[#240253] dark:bg-[#003783]  border-none text-white font-bold indicator-item absolute top-0 right-0">{wishlistProductsCounter}</span> */}
+                            </Link>
+                        </button>
                         <button onClick={() => handleSideNavClose()} className="btn btn-ghost btn-circle hover:bg-[#d6f1eb] dark:hover:bg-[#328477] border-2 border-transparent hover:border-[#d6f1eb] dark:hover:border-[#328477]">
                             <Link to={"/search"}>
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-[#09937e] dark:text-[#d6f1eb]" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg>

@@ -13,6 +13,8 @@ import Ingredients from './MainComponents/Ingredients/Ingredients';
 import IngredientsDetails from './MainComponents/IngredientsDetails/IngredientsDetails';
 import NotFound from './MainComponents/NotFound/NotFound';
 import SearchBar from './MainComponents/Search/Search';
+import FavoritesList from './MainComponents/FavoritesList/FavoritesList';
+import { FavoritesProvider } from './Context/FavoritesListContext';
 
 
 let query = new QueryClient();
@@ -29,14 +31,17 @@ function App() {
       { path: 'originDetails/:countryName', element: <OriginDetails /> },
       { path: 'mealsDetails/:id', element: <MealsDetails /> },
       { path: 'ingredientsDetails/:ingredientName', element: <IngredientsDetails /> },
+      { path: 'favoritesList', element: <FavoritesList /> },
       { path: '*', element: <NotFound /> },
     ]
   }])
 
   return (
     <QueryClientProvider client={query}>
-      <RouterProvider router={router}></RouterProvider>
-      <ReactQueryDevtools />
+      <FavoritesProvider>
+        <RouterProvider router={router}></RouterProvider>
+        <ReactQueryDevtools />
+      </FavoritesProvider>
     </QueryClientProvider>
   )
 }
